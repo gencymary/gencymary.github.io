@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<title>Gency Mary George — Portfolio</title>
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+:root{
+  --paper:#f6f0e4; --paper2:#ece3d0; --ink:#13222f; --ink2:#1d3446; --muted:#5d6a73;
+  --accent:#c4533a; --gold:#d6a24a; --teal:#2f7f86; --line:#d9ccb2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{font-family:'Inter',sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--paper);padding:17mm 20mm}
+.page:last-child{page-break-after:auto;break-after:auto}
+.serif{font-family:'Lora',serif}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-size:8pt;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h2{font-family:'Lora',serif;font-weight:500;font-size:30pt;line-height:1.1;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--accent)}
+h3{font-family:'Lora',serif;font-weight:600;font-size:15pt;line-height:1.2}
+.folio{position:absolute;bottom:9mm;left:20mm;right:20mm;display:flex;justify-content:space-between;font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.folio b{color:var(--accent);font-weight:600}
+.chip{display:inline-block;padding:2.2px 9px;border:1px solid var(--ink);border-radius:20px;font-size:8pt;margin:0 4px 5px 0;white-space:nowrap}
+.dark .chip{border-color:rgba(246,240,228,.45);color:var(--paper)}
+.chip.fill{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+ul.tick{list-style:none}
+ul.tick li{position:relative;padding-left:15px;margin-bottom:5px}
+ul.tick li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--accent);transform:rotate(45deg)}
+
+/* COVER */
+.cover{padding:0;background:var(--paper);display:flex}
+.cover .l{width:60%;padding:22mm 20mm;display:flex;flex-direction:column;justify-content:space-between}
+.cover .r{width:40%;background:var(--ink);position:relative;overflow:hidden}
+.cover h1{font-family:'Lora',serif;font-weight:500;font-size:54pt;line-height:1.02;letter-spacing:-.02em;margin:10mm 0 6mm}
+.cover h1 em{font-style:italic;color:var(--accent)}
+.role{font-size:13pt;letter-spacing:.04em}
+.role span{color:var(--accent)}
+.rule{width:60px;height:3px;background:var(--gold);margin:8mm 0}
+.contact-row{font-size:9pt;line-height:1.9}
+.contact-row b{display:inline-block;width:62px;color:var(--muted);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:7pt}
+.mono{font-family:'DejaVu Sans Mono','Liberation Mono',monospace}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:18mm}
+.about p.lead{font-family:'Lora',serif;font-size:13.5pt;line-height:1.6;margin-top:7mm}
+.about p.lead em{color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:6mm}
+.stat{border-top:2px solid var(--ink);padding-top:3mm}
+.stat .n{font-family:'Lora',serif;font-size:34pt;line-height:1;color:var(--accent)}
+.stat .t{font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2mm}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-top:10mm}
+.pillar{background:var(--paper2);border-radius:3px;padding:5mm}
+.pillar .ic{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'DejaVu Sans Mono',monospace;font-size:10pt;margin-bottom:3mm}
+.pillar h4{font-family:'Lora',serif;font-size:11.5pt;margin-bottom:1.5mm}
+.pillar p{font-size:8.8pt;color:var(--muted);line-height:1.45}
+
+/* EXPERIENCE */
+.exp-grid{display:grid;grid-template-columns:74mm 1fr;gap:14mm;margin-top:3mm}
+.timeline{position:relative;padding-left:9mm;margin-top:6mm}
+.timeline:before{content:"";position:absolute;left:2.5mm;top:5px;bottom:0;width:2px;background:var(--line)}
+.role-card{position:relative;margin-bottom:9mm}
+.role-card:before{content:"";position:absolute;left:-9mm;top:5px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--accent)}
+.role-card.old:before{background:var(--paper);}
+.role-card .when{font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.role-card h3{margin:1mm 0 .5mm}
+.role-card .co{color:var(--muted);font-size:9.5pt;margin-bottom:3mm;font-style:italic;font-family:'Lora',serif}
+.role-card ul.tick li{font-size:9.6pt;margin-bottom:3.2px}
+.side-note{background:var(--ink);color:var(--paper);padding:8mm;border-radius:3px;margin-top:6mm}
+.side-note .q{font-family:'Lora',serif;font-style:italic;font-size:15pt;line-height:1.4}
+.side-note .q em{color:var(--gold)}
+.side-note small{display:block;margin-top:5mm;font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,240,228,.6)}
+
+/* CASE STUDY */
+.case{padding:0;display:flex}
+.case .l{width:42%;background:var(--ink);color:var(--paper);padding:17mm 15mm 17mm 20mm;position:relative}
+.case .l h2{color:var(--paper);font-size:29pt;margin:5mm 0 5mm}
+.case .l h2 em{color:var(--gold)}
+.case .l p{font-size:10pt;color:rgba(246,240,228,.82)}
+.case .l .meta{margin-top:7mm;font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:2mm}
+.case .r{width:58%;padding:17mm 20mm 17mm 14mm}
+.flow{display:flex;align-items:stretch;margin:5mm 0 7mm}
+.step{flex:1;border:1.5px solid var(--ink);padding:3mm 2mm;text-align:center;font-size:8pt;font-weight:600;position:relative;background:var(--paper)}
+.step small{display:block;font-weight:400;color:var(--muted);font-size:7pt;margin-top:1px}
+.step+.step{border-left:none}
+.step:first-child{background:var(--ink);color:var(--paper)}
+.step:first-child small{color:rgba(246,240,228,.7)}
+.step:last-child{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step:last-child small{color:rgba(255,255,255,.8)}
+.case h5{font-size:8pt;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:2.5mm;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.case ul.tick li{font-size:9.4pt}
+
+/* PROJECT CARDS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:9mm;height:128mm}
+.card{background:#fbf8f1;border:1px solid var(--line);border-radius:3px;padding:7mm 6.5mm;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.card .num{font-family:'Lora',serif;font-style:italic;font-size:44pt;color:var(--paper2);position:absolute;right:5mm;top:1mm;line-height:1}
+.card .bar{width:34px;height:4px;margin-bottom:5mm}
+.card h3{font-size:14pt;margin-bottom:1mm}
+.card .kind{min-height:2.6em;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4mm}
+.card ul.tick li{font-size:9pt;margin-bottom:4px}
+.card .tags{margin-top:auto;padding-top:3mm;min-height:21mm}
+.card .chip{font-size:7.3pt;padding:1.5px 7px}
+.lang{display:flex;gap:6px;margin:0 0 4mm}
+.lang span{padding:2px 10px;border-radius:14px;font-size:8.5pt;background:var(--ink);color:var(--paper)}
+.lang span.ar{background:var(--accent);font-family:'DejaVu Sans',sans-serif}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:1fr 1.15fr;gap:16mm;margin-top:5mm}
+.layers{display:flex;flex-direction:column;gap:2.5mm;margin-top:3mm}
+.layer{display:flex;align-items:center;gap:5mm;padding:3.8mm 5mm;border-radius:3px;color:var(--paper)}
+.layer .k{width:26mm;font-size:7.5pt;letter-spacing:.18em;text-transform:uppercase;opacity:.75;flex:none}
+.layer .v{font-family:'Lora',serif;font-size:11pt}
+.l1{background:#2f7f86;margin-left:0}
+.l2{background:#25606b;margin-left:6mm}
+.l3{background:var(--ink2);margin-left:12mm}
+.l4{background:var(--ink);margin-left:18mm}
+.l5{background:var(--accent);margin-left:24mm}
+.sk-group{border-bottom:1px solid var(--line);padding:3.2mm 0}
+.sk-group:first-child{padding-top:0}
+.sk-group h6{font-size:7.8pt;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:2mm;font-weight:600}
+.sk-group .chip{font-size:8.6pt}
+
+/* EDU */
+.edu{display:grid;grid-template-columns:1.1fr 1fr;gap:16mm;margin-top:6mm}
+.edu-item{display:grid;grid-template-columns:24mm 1fr;gap:5mm;padding:4.2mm 0;border-top:1px solid var(--line)}
+.edu-item .y{font-family:'Lora',serif;font-style:italic;color:var(--accent);font-size:11pt}
+.edu-item h4{font-family:'Lora',serif;font-size:12pt;line-height:1.25;margin-bottom:1mm}
+.edu-item p{font-size:9pt;color:var(--muted)}
+.pub{background:var(--ink);color:var(--paper);padding:8mm;border-radius:3px}
+.pub .eyebrow{color:var(--gold)}
+.pub h3{font-size:16pt;margin:3mm 0 3mm}
+.pub dl{font-size:8.6pt;display:grid;grid-template-columns:22mm 1fr;gap:1.5mm 3mm;color:rgba(246,240,228,.85)}
+.pub dt{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:7pt;padding-top:1px}
+.ach{margin-top:6mm;display:grid;gap:3mm}
+.ach div{display:flex;gap:4mm;align-items:center;padding:3.5mm 5mm;background:var(--paper2);border-radius:3px;font-size:9.4pt}
+.ach .ic{font-size:15pt;color:var(--accent);flex:none}
+
+/* CONTACT */
+.end{background:var(--ink);color:var(--paper);padding:0;display:flex;align-items:center}
+.end .in{padding:0 28mm;position:relative;z-index:2;width:100%}
+.end h2{font-size:52pt;color:var(--paper);line-height:1.04}
+.end h2 em{color:var(--gold)}
+.end .rows{margin-top:12mm;display:grid;grid-template-columns:repeat(3,auto);gap:14mm;justify-content:start}
+.end .rows div small{display:block;font-size:7.5pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5mm}
+.end .rows div span{font-size:11pt}
+.end .foot{position:absolute;left:28mm;bottom:12mm;font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,240,228,.5);z-index:2}
+svg.deco{position:absolute;z-index:1}
+.page:not(.cover):not(.end):not(.case) > :not(.folio){zoom:1.2}
+.case .l > *, .case .r > *{zoom:1.22}
+.cards{height:128mm !important;margin-top:7mm !important}
+.page.tight > :not(.folio){zoom:1.06 !important}
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:8mm}
+.mods div{background:var(--paper2);padding:3.5mm 2mm;text-align:center;font-family:'Lora',serif;font-size:9pt;border-bottom:3px solid var(--accent)}
+.mods div small{display:block;font-family:'Inter',sans-serif;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1mm}
+.end .in > *{zoom:1}
+.cover .l > *{zoom:1.1}
+.case .folio{display:none}
+@media screen{html,body{background:#d9d2c3}body{padding:24px 0}.page{margin:0 auto 24px;box-shadow:0 6px 30px rgba(0,0,0,.18)}}
+@media screen and (max-width:1150px){body{zoom:.6}}
+.skills .sk-group{padding:1.6mm 0}.skills .sk-group:first-child{padding-top:0}.skills .sk-group h6{margin-bottom:1.2mm}.skills .sk-group .chip{margin-bottom:2px}
+</style></head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="l">
+    <div></div>
+    <div>
+      <h1>Gency<br><em>Mary</em> George</h1>
+      <div class="role">Application Developer <span>/</span> .NET Specialist</div>
+      <div class="rule"></div>
+      <div class="role" style="font-size:10.5pt;color:var(--muted);max-width:105mm;line-height:1.6">Building dependable, database-driven web applications for logistics, finance and community platforms.</div>
+    </div>
+    <div class="contact-row">
+      <div><b>Phone</b>+91 94967 17920</div>
+      <div><b>Email</b><a href="mailto:gencymarygeorge19@gmail.com">gencymarygeorge19@gmail.com</a></div>
+      <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/gencymarygeorge">linkedin.com/in/gencymarygeorge</a></div>
+    </div>
+  </div>
+  <div class="r">
+    <svg viewBox="0 0 400 794" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#f6f0e4" opacity=".18"/></pattern></defs>
+      <rect width="400" height="794" fill="url(#dots)"/>
+      <circle cx="330" cy="200" r="190" fill="none" stroke="#d6a24a" stroke-width="1.2" opacity=".6"/>
+      <circle cx="330" cy="200" r="140" fill="none" stroke="#d6a24a" stroke-width="1.2" opacity=".45"/>
+      <circle cx="330" cy="200" r="90" fill="#c4533a"/>
+      <path d="M-20 560 Q 120 430 260 560 T 540 560 V 820 H -20Z" fill="#1d3446"/>
+      <path d="M-20 640 Q 140 540 280 640 T 540 640 V 820 H -20Z" fill="#2f7f86" opacity=".9"/>
+      <rect x="60" y="300" width="150" height="150" fill="none" stroke="#f6f0e4" stroke-width="1.5" transform="rotate(14 135 375)" opacity=".7"/>
+      <text x="62" y="410" font-family="Lora, serif" font-size="96" font-style="italic" fill="#f6f0e4">GM</text>
+      <text x="40" y="720" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#f6f0e4" opacity=".9">{ C# · .NET · SQL }</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 ABOUT -->
+<section class="page tight">
+  <div class="about">
+    <div>
+      <div class="eyebrow">01 — About</div>
+      <h2 style="margin-top:3mm">Code that keeps <em>real businesses</em> moving.</h2>
+      <p class="lead">I'm a <em>.NET developer with 2+ years</em> of experience building and maintaining enterprise web applications with C#, VB.NET, ASP.NET WebForms, ASP.NET Core, SQL Server, JavaScript, jQuery and REST APIs.</p>
+      <p style="margin-top:5mm;color:var(--muted)">I build new applications, maintain and customise existing projects, and enjoy writing and optimising stored procedures, implementing business validations, joining frontend to backend, and tracking down production issues. With a strong grasp of OOP and workflow automation, I deliver database-driven features that improve application performance and reliability. I also use AI tools like Claude to speed up drafting, debugging and testing, and always review the output myself.</p>
+    </div>
+    <div>
+      <div class="stats">
+        <div class="stat"><div class="n">2+</div><div class="t">Years of experience</div></div>
+        <div class="stat"><div class="n">2</div><div class="t">Companies</div></div>
+        <div class="stat"><div class="n">4</div><div class="t">Featured projects</div></div>
+        <div class="stat"><div class="n">1</div><div class="t">Published paper</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pillars" style="margin-top:5mm">
+    <div class="pillar"><div class="ic">&lt;/&gt;</div><h4>Build</h4><p>New web modules and admin panels in ASP.NET Core MVC, WebForms and Web API, with jQuery and AJAX.</p></div>
+    <div class="pillar"><div class="ic">⟳</div><h4>Maintain &amp; Customise</h4><p>Supporting existing projects: enhancements, change requests, bug fixes and client-specific customisation.</p></div>
+    <div class="pillar"><div class="ic">DB</div><h4>Optimise</h4><p>SQL Server queries and stored procedures behind transaction screens and reports.</p></div>
+    <div class="pillar"><div class="ic">▤</div><h4>Report</h4><p>Operational and financial reporting with Crystal Reports, RDLC and DevExpress.</p></div>
+  </div>
+  <div class="folio"><span>Gency Mary George</span><span><b>02</b> / 08</span></div>
+</section>
+
+<!-- 3 EXPERIENCE -->
+<section class="page tight">
+  <div class="eyebrow">02 — Experience</div>
+  <h2 style="margin-top:3mm">Where I've <em>worked</em></h2>
+  <div class="exp-grid" style="grid-template-columns:1fr 78mm">
+    <div class="timeline">
+      <div class="role-card">
+        <div class="when">Aug 2025 — Present</div>
+        <h3>Application Developer</h3>
+        <div class="co">Amplitude Software Systems Private Limited</div>
+        <ul class="tick">
+          <li>Design and develop web modules for liner agency operations: container tracking, documentation, billing and reporting.</li>
+          <li>Build REST services with ASP.NET Web API and dynamic pages with jQuery and AJAX.</li>
+          <li>Write and optimise SQL Server queries and stored procedures behind transaction screens and reports.</li>
+          <li>Create operational and financial reports with Crystal Reports, RDLC and DevExpress.</li>
+        </ul>
+      </div>
+      <div class="role-card old">
+        <div class="when">Apr 2024 — Jul 2025</div>
+        <h3>Jr. DotNet Developer</h3>
+        <div class="co">Infpro Webaaps Infinite Technologies Solution</div>
+        <ul class="tick">
+          <li>Developed and maintained client websites and their admin panels with ASP.NET Core MVC, C#, JavaScript, jQuery and SQL Server.</li>
+          <li>Built admin dashboards to manage website content, users, events and gallery information.</li>
+          <li>Integrated UI plugins (jQuery DataTables, Select2, Date Picker) with HTML, CSS and Bootstrap.</li>
+          <li>Handled enhancements, bug fixes and maintenance from client feedback.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="side-note">
+        <div class="eyebrow" style="color:var(--gold)">In short</div>
+        <div class="q" style="margin-top:3mm">From client websites to <em>enterprise logistics</em> — one steady line of growth in the .NET stack.</div>
+        <small>WebForms · Core MVC · Web API · SQL Server</small>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Gency Mary George</span><span><b>03</b> / 08</span></div>
+</section>
+
+<!-- 4 CASE STUDY -->
+<section class="page case">
+  <div class="l dark">
+    <div class="eyebrow" style="color:var(--gold)">03 — Featured project</div>
+    <h2>Liner Agency <em>Module</em></h2>
+    <p>An enterprise application for liner agency operations: container tracking, documentation, billing and reporting. I implemented client-requested enhancements and change requests on its Import and Export screens.</p>
+    <div class="meta">Stack</div>
+    <div><span class="chip">VB.NET</span><span class="chip">ASP.NET</span><span class="chip">SQL Server</span><span class="chip">Web API</span><span class="chip">Crystal Reports</span></div>
+    <div class="meta">Working mode</div>
+    <p style="font-size:9.4pt">Discussed each change with the Team Lead, implemented it from the technical design document (TDD) the Team Lead provided, and coordinated with the DevOps team on production releases.</p>
+  </div>
+  <div class="r">
+    <h5>From request to release</h5>
+    <div class="flow">
+      <div class="step">TDD<small>By Team Lead</small></div>
+      <div class="step">Build<small>Screens · SQL</small></div>
+      <div class="step">Unit Test<small>Verify changes</small></div>
+      <div class="step">Release<small>With DevOps</small></div>
+    </div>
+    <div class="two">
+      <div>
+        <h5>What I did</h5>
+        <ul class="tick">
+          <li>Delivered change requests and enhancements for the Liner Agency application.</li>
+          <li>Improved validations, business workflows and reports on existing Import and Export screens.</li>
+          <li>Developed and maintained functionality in VB.NET, ASP.NET, SQL Server and Web API.</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Keeping it running</h5>
+        <ul class="tick">
+          <li>Debugged, identified and resolved application defects.</li>
+          <li>Carried out maintenance and database changes to meet business requirements.</li>
+          <li>Supported production deployments, resolved reported issues and handled post-deployment activities.</li>
+        </ul>
+      </div>
+    </div>
+    <h5 style="margin-top:9mm">Modules in the wider application</h5>
+    <div class="mods"><div><small>Module</small>Container tracking</div><div><small>Module</small>Documentation</div><div><small>Module</small>Billing</div><div><small>Module</small>Reporting</div></div>
+  </div>
+  <div class="folio" style="left:auto;right:20mm;width:auto"><span><b>04</b> / 08</span></div>
+</section>
+
+<!-- 5 MORE PROJECTS -->
+<section class="page tight">
+  <div class="eyebrow">04 — More projects</div>
+  <h2 style="margin-top:3mm">Websites, dashboards &amp; <em>two languages</em></h2>
+  <div class="cards">
+    <div class="card">
+      <div class="num">01</div><div class="bar" style="background:var(--accent)"></div>
+      <h3>Taxation Society</h3><div class="kind">Membership web application</div>
+      <ul class="tick">
+        <li>Built screens in ASP.NET Core MVC from the Team Lead's technical designs.</li>
+        <li>Designed the Member Registration and Membership Management modules.</li>
+        <li>Added form validations and business logic for accurate data entry.</li>
+        <li>Debugging, testing and functional enhancements.</li>
+      </ul>
+      <div class="tags"><span class="chip">ASP.NET Core MVC</span><span class="chip">DataTables</span><span class="chip">Select2</span><span class="chip">Date Picker</span></div>
+    </div>
+    <div class="card">
+      <div class="num">02</div><div class="bar" style="background:var(--teal)"></div>
+      <h3>IBPG</h3><div class="kind">Website &amp; admin dashboard</div>
+      <ul class="tick">
+        <li>User-friendly admin dashboard to manage users, events and gallery.</li>
+        <li>Implemented web pages from the designs and content supplied by the IBPG team.</li>
+        <li>Structured the assigned screens to client requirements and Team Lead guidance.</li>
+        <li>Integrated UI plugins: data grid plugins and searchable dropdowns.</li>
+      </ul>
+      <div class="tags"><span class="chip">ASP.NET Core MVC</span><span class="chip">Admin panel</span><span class="chip">Data Grid Plugins</span><span class="chip">Searchable Dropdowns</span></div>
+    </div>
+    <div class="card">
+      <div class="num">03</div><div class="bar" style="background:var(--gold)"></div>
+      <h3>Premier Brains</h3><div class="kind">Bilingual website · UAE &amp; Oman</div>
+      <ul class="tick">
+        <li>Developed and maintained screens for the UAE and Oman versions.</li>
+        <li>Built language selection to switch between English and Arabic for worldwide users.</li>
+        <li>Integrated client-provided English and Arabic content; implemented UI changes and page enhancements.</li>
+      </ul>
+      <div class="tags"><span class="chip">ASP.NET Core MVC</span><span class="chip">Localisation</span><div class="lang" style="margin:2mm 0 0"><span>EN</span><span class="ar">عربي</span></div></div>
+    </div>
+  </div>
+  <div class="folio"><span>Gency Mary George</span><span><b>05</b> / 08</span></div>
+</section>
+
+<!-- 6 SKILLS -->
+<section class="page">
+  <div class="eyebrow">05 — Toolbox</div>
+  <h2 style="margin-top:3mm">The <em>stack</em>, layer by layer</h2>
+  <div class="skills">
+    <div>
+      <div class="layers">
+        <div class="layer l1"><span class="k">Front end</span><span class="v">HTML5 · CSS3 · jQuery · Bootstrap</span></div>
+        <div class="layer l2"><span class="k">Back end</span><span class="v">ASP.NET · .NET Framework · Web API</span></div>
+        <div class="layer l3"><span class="k">Database</span><span class="v">SQL Server · Stored Procedures</span></div>
+        <div class="layer l4"><span class="k">Reporting</span><span class="v">Crystal Reports · DevExpress · Tableau</span></div>
+        <div class="layer l5"><span class="k">Cloud / DevOps</span><span class="v">Azure · Git · CI/CD</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sk-group"><h6>Programming languages</h6><span class="chip fill">C#</span><span class="chip fill">VB.NET</span><span class="chip fill">JavaScript</span></div>
+      <div class="sk-group"><h6>Front-end</h6><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">jQuery</span><span class="chip">Bootstrap</span></div>
+      <div class="sk-group"><h6>Back-end</h6><span class="chip">ASP.NET</span><span class="chip">.NET Framework</span><span class="chip">Web API</span></div>
+      <div class="sk-group"><h6>Database</h6><span class="chip">Microsoft SQL Server</span><span class="chip">Stored Procedures</span><span class="chip">Query Optimisation</span><span class="chip">Database Design</span></div>
+      <div class="sk-group"><h6>Reporting</h6><span class="chip">Crystal Reports</span><span class="chip">DevExpress Reports</span><span class="chip">Tableau</span></div>
+      <div class="sk-group"><h6>Cloud &amp; DevOps</h6><span class="chip">Microsoft Azure</span><span class="chip">Git</span><span class="chip">CI/CD Pipelines</span></div>
+      <div class="sk-group" style="border:none"><h6>AI-assisted development</h6><span class="chip">Claude</span><span class="chip">Code review &amp; debugging</span><span class="chip">Test drafting</span></div>
+    </div>
+  </div>
+  <div class="folio"><span>Gency Mary George</span><span><b>06</b> / 08</span></div>
+</section>
+
+<!-- 7 EDUCATION -->
+<section class="page">
+  <div class="eyebrow">06 — Learning</div>
+  <h2 style="margin-top:3mm">Education, research &amp; <em>recognition</em></h2>
+  <div class="edu">
+    <div>
+      <div class="edu-item"><div class="y">2021 — 2024</div><div><h4>Diploma in AI and Data Science</h4><p>Soften Technology, Kadavanthra, Ernakulam, Kerala</p></div></div>
+      <div class="edu-item"><div class="y">2017 — 2021</div><div><h4>B.Tech, Computer Science &amp; Engineering</h4><p>Amal Jyothi College of Engineering, Kanjirappally, Kottayam, Kerala</p></div></div>
+      <div class="edu-item" style="border-bottom:1px solid var(--line)"><div class="y">2015</div><div><h4>SSLC</h4><p>Abraham Marthoma Memorial Higher Secondary School, Edayaranmula, Pathanamthitta, Kerala</p></div></div>
+      <div class="ach">
+        <div><span class="ic">★</span><span>Runner-up, <b>“HOMO LOCUM”</b></span></div>
+        <div><span class="ic">♥</span><span>Volunteer, <b>IEDC Summit 2018 “Rebuild Kerala”</b></span></div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="eyebrow">Paper publication · 2021</div>
+      <h3>Attendance Management System</h3>
+      <dl>
+        <dt>Type</dt><dd>Review paper on attendance management systems</dd>
+        <dt>Journal</dt><dd>IJRAR, Volume 8, Issue 2 (April 2021)</dd>
+        <dt>Publisher</dt><dd>IJPUBLICATION · www.ijrar.org<br>E-ISSN 2348-1269, P-ISSN 2349-5138</dd>
+        <dt>Unique ID</dt><dd>IJRAR21B1042</dd>
+        <dt>DOI</dt><dd><a href="http://doi.one/10.1729/Journal.26488" style="text-decoration:underline">doi.one/10.1729/Journal.26488</a></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="folio"><span>Gency Mary George</span><span><b>07</b> / 08</span></div>
+</section>
+
+<!-- 8 CONTACT -->
+<section class="page end">
+  <svg class="deco" style="right:-60mm;top:-40mm" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="270" fill="none" stroke="#d6a24a" stroke-width="1.2" opacity=".5"/><circle cx="280" cy="280" r="200" fill="none" stroke="#d6a24a" stroke-width="1.2" opacity=".35"/><circle cx="280" cy="280" r="120" fill="#c4533a" opacity=".92"/></svg>
+  <div class="in">
+    <div class="eyebrow" style="color:var(--gold)">07 — Contact</div>
+    <h2 style="margin-top:4mm">Let's build<br>something <em>dependable</em>.</h2>
+    <div class="rows">
+      <div><small>Email</small><span><a href="mailto:gencymarygeorge19@gmail.com">gencymarygeorge19@gmail.com</a></span></div>
+      <div><small>Phone</small><span>+91 94967 17920</span></div>
+      <div><small>LinkedIn</small><span><a href="https://www.linkedin.com/in/gencymarygeorge">in/gencymarygeorge</a></span></div>
+    </div>
+  </div>
+  <div class="foot">Gency Mary George · Application Developer · 2026</div>
+</section>
+</body></html>
